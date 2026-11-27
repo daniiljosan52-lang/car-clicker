@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAR CLICKER</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:linear-gradient(160deg,#101827,#070b12);color:#fff;min-height:100vh}
+.wrap{max-width:480px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:25px;margin:8px 0;color:#ffd54a;letter-spacing:1px}.pill{background:#1b2638;border:1px solid #334155;padding:10px 14px;border-radius:16px}
+.card{background:#172235;border:1px solid #293a52;border-radius:22px;padding:16px;margin-top:16px;text-align:center}
+.car{font-size:100px;filter:drop-shadow(0 10px 16px #0008);padding:16px 0;cursor:pointer;user-select:none;transition:transform .08s}.car:active{transform:scale(.94)}
+button{border:0;border-radius:14px;padding:13px 15px;font-weight:800;color:#fff;background:#263a55;cursor:pointer}
+button.primary{background:#e5a900;color:#111;width:100%;font-size:16px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.stat{background:#111a29;padding:12px;border-radius:15px}
+.panel{display:none}.panel.active{display:block}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #293a52;text-align:left}
+.small{color:#9eb0c8;font-size:13px}.coin{color:#ffd54a;font-weight:800}.section{font-size:18px;margin:4px 0 10px}
+</style>
+</head>
+<body><div class="wrap">
+<div class="top"><h1>🏎️ CAR CLICKER</h1><div class="pill">🪙 <span id="coins">0</span></div></div>
+<div class="card"><div class="small">YOUR GARAGE</div><div class="car" id="car" aria-label="Tap car">🚗</div><div><b id="carName">Starter Car</b></div><div class="small">Tap to earn coins</div>
+<button class="primary" id="tap">👆 TAP YOUR CAR</button>
+<div class="stats"><div class="stat">🪙 Per tap<br><b id="tapPower">1</b></div><div class="stat">⚙️ Auto income<br><b id="income">0</b>/sec</div></div></div>
+<div class="tabs"><button onclick="show('upgrades')">🛠️ Upgrade</button><button onclick="show('garage')">🏎️ Cars</button><button onclick="show('tasks')">📋 Tasks</button></div>
+<div class="card panel active" id="upgrades"><h2 class="section">🛠️ Upgrades</h2><div class="row"><div><b>Stronger taps</b><div class="small">+1 coin per tap</div></div><button id="tapUpgrade">Buy · <span id="tapCost">50</span></button></div><div class="row"><div><b>Mini engine</b><div class="small">+1 coin per second</div></div><button id="incomeUpgrade">Buy · <span id="incomeCost">100</span></button></div></div>
+<div class="card panel" id="garage"><h2 class="section">🏎️ Garage</h2><div id="carsList"></div></div>
+<div class="card panel" id="tasks"><h2 class="section">📋 Tasks</h2><div class="row"><div><b>Tap 25 times</b><div class="small">Reward: 50 coins</div><div class="small" id="tapTaskProgress">0/25</div></div><button id="taskClaim">Claim</button></div><div class="row"><div><b>Buy an upgrade</b><div class="small">Reward: 75 coins</div><div class="small" id="upgradeTaskProgress">Not completed</div></div><button id="upgradeClaim">Claim</button></div></div>
+<p class="small" style="text-align:center;margin-top:16px">Prototype · Progress saved on this browser/device</p>
+</div>
+<script>
+const cars=[{name:"Starter Car",emoji:"🚗",cost:0},{name:"Street Car",emoji:"🏎️",cost:500},{name:"Super Car",emoji:"🚘",cost:5000},{name:"Elite Car",emoji:"🏁",cost:25000},{name:"Legendary Car",emoji:"🚀",cost:100000}];
+let s=JSON.parse(localStorage.getItem("carclicker")||"null")||{coins:0,power:1,income:0,tapCost:50,incomeCost:100,taps:0,upgrades:0,owned:[0],current:0,tapClaim:false,upgradeClaim:false};
+function save(){localStorage.setItem("carclicker",JSON.stringify(s));render()}
+function show(id){document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active")}
+function tap(){s.coins+=s.power;s.taps++;save()}
+document.getElementById("tap").onclick=tap;document.getElementById("car").onclick=tap;
+document.getElementById("tapUpgrade").onclick=()=>{if(s.coins>=s.tapCost){s.coins-=s.tapCost;s.power++;s.tapCost=Math.round(s.tapCost*1.65);s.upgrades++;save()}};
+document.getElementById("incomeUpgrade").onclick=()=>{if(s.coins>=s.incomeCost){s.coins-=s.incomeCost;s.income++;s.incomeCost=Math.round(s.incomeCost*1.8);s.upgrades++;save()}};
+document.getElementById("taskClaim").onclick=()=>{if(s.taps>=25&&!s.tapClaim){s.coins+=50;s.tapClaim=true;save()}};
+document.getElementById("upgradeClaim").onclick=()=>{if(s.upgrades>0&&!s.upgradeClaim){s.coins+=75;s.upgradeClaim=true;save()}};
+function render(){document.getElementById("coins").textContent=Math.floor(s.coins).toLocaleString();document.getElementById("tapPower").textContent=s.power;document.getElementById("income").textContent=s.income;document.getElementById("tapCost").textContent=s.tapCost;document.getElementById("incomeCost").textContent=s.incomeCost;document.getElementById("car").textContent=cars[s.current].emoji;document.getElementById("carName").textContent=cars[s.current].name;document.getElementById("tapTaskProgress").textContent=Math.min(s.taps,25)+"/25";document.getElementById("taskClaim").disabled=s.taps<25||s.tapClaim;document.getElementById("upgradeTaskProgress").textContent=s.upgrades>0?"Completed":"Not completed";document.getElementById("upgradeClaim").disabled=s.upgrades===0||s.upgradeClaim;
+document.getElementById("carsList").innerHTML=cars.map((c,i)=>`<div class="row"><div>${c.emoji} <b>${c.name}</b><div class="small">${c.cost.toLocaleString()} coins</div></div><button ${s.owned.includes(i)?"disabled":""} onclick="buyCar(${i})">${s.owned.includes(i)?(s.current===i?'Selected':'Owned'):'Unlock'}</button>${s.owned.includes(i)&&s.current!==i?`<button onclick="selectCar(${i})">Select</button>`:''}</div>`).join("")}
+function buyCar(i){if(s.coins>=cars[i].cost&&!s.owned.includes(i)){s.coins-=cars[i].cost;s.owned.push(i);s.current=i;save()}}
+function selectCar(i){if(s.owned.includes(i)){s.current=i;save()}}
+render();setInterval(()=>{s.coins+=s.income;save()},1000);
+</script></body></html>
