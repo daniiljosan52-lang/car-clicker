@@ -1,48 +1,156 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><title>CAR CLICKER</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Car Clicker V6</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;700&display=swap">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#090810;color:#fff;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
-:root{--p:#a855f7;--v:#6d28d9;--gold:#ffcf55}
-.app{max-width:480px;min-height:100vh;margin:auto;background:radial-gradient(ellipse at 50% 20%,#281343 0,#100b1b 44%,#08070d 100%);padding:16px 15px 95px;position:relative}
-.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:1000;font-size:23px;letter-spacing:1px;text-shadow:0 0 16px #a855f7}.tag{font-size:10px;color:#c5a5ff;letter-spacing:3px}
-.balance{background:linear-gradient(135deg,#25133d,#120d21);border:1px solid #7946bc;border-radius:16px;padding:12px 15px;text-align:right;box-shadow:0 0 20px #6419a633}.balance small{display:block;color:#b9a2d4;font-size:11px}.balance strong{font-size:22px;color:var(--gold)}
-.hero{margin-top:16px;border:1px solid #462568;border-radius:24px;overflow:hidden;height:300px;position:relative;background:radial-gradient(ellipse at 50% 66%,#8d35d6 0%,#341453 26%,#150d22 63%,#08070d 100%);box-shadow:0 0 28px #8b33c044}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#090810 100%),repeating-linear-gradient(90deg,transparent 0 38px,#a45aff18 39px 41px);opacity:.8}
-.coin{position:absolute;color:var(--gold);font-size:24px;text-shadow:0 0 12px #ffc94e;animation:float 3s ease-in-out infinite}.c1{top:35px;left:35px}.c2{top:65px;right:32px;animation-delay:.7s}.c3{top:145px;left:65px;animation-delay:1.3s}.c4{top:120px;right:62px;animation-delay:1.8s}
-@keyframes float{50%{transform:translateY(-13px) rotate(12deg)}}
-.car{position:absolute;top:82px;left:50%;width:95%;transform:translateX(-50%);filter:drop-shadow(0 13px 15px #000);cursor:pointer;transition:transform .1s}.car:active{transform:translateX(-50%) scale(.96)}
-.floor{position:absolute;bottom:0;left:0;right:0;height:65px;background:linear-gradient(0deg,#a84bff33,transparent);border-top:1px solid #a34bff33}
-.tap{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:#dfc4ff;letter-spacing:2px;text-shadow:0 0 10px #b15cff}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{background:#171020;border:1px solid #39214d;border-radius:14px;padding:10px;text-align:center}.stat small{color:#aa8ec4;font-size:10px}.stat b{display:block;margin-top:4px;font-size:16px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0}.tab{border:1px solid #4b2a68;background:#171020;color:#d9c2f2;border-radius:12px;padding:10px 4px;font-size:12px;font-weight:bold}.tab.active{background:linear-gradient(135deg,#8428c9,#4a1683);border-color:#b66cff;color:white;box-shadow:0 0 14px #9b42db44}
-.panel{display:none}.panel.active{display:block}.card{background:linear-gradient(135deg,#1b1226,#110d19);border:1px solid #42245b;border-radius:16px;padding:14px;margin:9px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:#a990bd;font-size:12px}.btn{border:0;border-radius:12px;background:linear-gradient(135deg,#a442f1,#6725b8);color:white;font-weight:900;padding:12px 14px;box-shadow:0 5px 16px #8c36cc33}.btn:disabled{opacity:.45}.carname{font-weight:bold;font-size:15px}.price{color:var(--gold);font-weight:bold}.progress{height:7px;background:#30213f;border-radius:10px;margin-top:10px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#7c2ce0,#df9bff);width:0}.mission{display:flex;gap:10px;align-items:center}.mission .emoji{font-size:25px}.footer{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;background:#0d0915f2;border-top:1px solid #38214e;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(10px)}.footer span{font-size:11px;color:#b69acb}.toast{position:fixed;top:42%;left:50%;transform:translate(-50%,-50%);background:#8c34d9;color:white;font-weight:bold;padding:10px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:.3s;z-index:5}.toast.show{opacity:1}.sectionTitle{font-weight:900;letter-spacing:1px;margin:6px 0 12px}
-</style></head>
-<body><main class="app">
-<div class="top"><div><div class="brand">🏎️ CAR CLICKER</div><div class="tag">BUILD YOUR DREAM GARAGE</div></div><div class="balance"><small>YOUR BALANCE</small><strong>🪙 <span id="coins">0</span></strong></div></div>
-<div class="hero" id="tapArea"><div class="coin c1">🪙</div><div class="coin c2">🪙</div><div class="coin c3">🪙</div><div class="coin c4">🪙</div>
-<svg class="car" viewBox="0 0 600 300" aria-label="purple sports car"><defs><linearGradient id="body" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#e0a1ff"/><stop offset=".35" stop-color="#9638d9"/><stop offset=".72" stop-color="#4c087f"/><stop offset="1" stop-color="#190827"/></linearGradient><linearGradient id="glass"><stop stop-color="#a9eaff"/><stop offset="1" stop-color="#242b5a"/></linearGradient></defs>
-<ellipse cx="300" cy="247" rx="245" ry="36" fill="#b354ff" opacity=".22"/><path d="M75 199 L102 161 Q132 142 184 131 L240 77 Q280 52 365 69 L431 126 Q487 136 520 163 L545 202 L525 226 L90 226Z" fill="url(#body)" stroke="#df9bff" stroke-width="4"/><path d="M205 132 L255 88 Q292 70 355 79 L410 127Z" fill="url(#glass)" stroke="#b97aff" stroke-width="5"/><path d="M270 89 L265 130 M359 81 L381 130" stroke="#7f45c7" stroke-width="5"/><path d="M103 168 L183 148 L202 164 L115 182Z" fill="#f3f0ff"/><path d="M420 145 L492 164 L480 181 L416 165Z" fill="#e9f4ff"/><path d="M90 204 L168 196 L152 225 L93 226Z" fill="#160b23"/><path d="M433 201 L526 203 L516 226 L435 226Z" fill="#160b23"/><path d="M170 220 Q184 179 231 181 Q276 185 286 225" fill="#101018" stroke="#c27cff" stroke-width="8"/><path d="M368 222 Q381 181 430 183 Q469 187 481 224" fill="#101018" stroke="#c27cff" stroke-width="8"/><circle cx="229" cy="216" r="29" fill="#090910" stroke="#d8a4ff" stroke-width="6"/><circle cx="229" cy="216" r="12" fill="#8d46cc"/><circle cx="423" cy="216" r="29" fill="#090910" stroke="#d8a4ff" stroke-width="6"/><circle cx="423" cy="216" r="12" fill="#8d46cc"/><path d="M295 178 L348 178 L340 187 L302 187Z" fill="#171021"/><path d="M125 190 L175 185" stroke="#fffcff" stroke-width="5"/><path d="M475 190 L513 194" stroke="#fffcff" stroke-width="5"/><path d="M78 207 L65 213 L81 219" fill="none" stroke="#a855f7" stroke-width="5"/><path d="M520 212 L538 216 L522 222" fill="none" stroke="#a855f7" stroke-width="5"/></svg><div class="floor"></div><div class="tap">TAP THE CAR TO EARN COINS</div></div>
-<div class="stats"><div class="stat"><small>PER TAP</small><b>⚡ <span id="tapPower">1</span></b></div><div class="stat"><small>PASSIVE / SEC</small><b>💸 <span id="autoRate">0</span></b></div><div class="stat"><small>CARS OWNED</small><b>🚘 <span id="ownedCount">1</span></b></div></div>
-<div class="tabs"><button class="tab active" data-tab="upgrades">⚡ Upgrades</button><button class="tab" data-tab="garage">🚘 Garage</button><button class="tab" data-tab="missions">🎯 Missions</button><button class="tab" data-tab="daily">🎁 Daily</button></div>
-<section class="panel active" id="upgrades"><div class="sectionTitle">POWER UP</div><div class="card row"><div><div class="carname">⚡ Turbo Tap</div><div class="muted">Increase coins per tap</div><div class="price">Cost: <span id="tapCost">50</span> 🪙</div></div><button class="btn" id="tapUpgrade">UPGRADE</button></div><div class="card row"><div><div class="carname">🤖 Auto Collector</div><div class="muted">Earn coins every second</div><div class="price">Cost: <span id="autoCost">150</span> 🪙</div></div><button class="btn" id="autoUpgrade">BUY</button></div></section>
-<section class="panel" id="garage"><div class="sectionTitle">YOUR GARAGE</div><div id="cars"></div></section>
-<section class="panel" id="missions"><div class="sectionTitle">MISSIONS</div><div class="card"><div class="mission"><div class="emoji">👆</div><div style="flex:1"><b>Tap 100 times</b><div class="muted"><span id="tapMission">0</span>/100 taps · reward 250 coins</div><div class="progress"><div class="bar" id="tapBar"></div></div></div><button class="btn" id="tapClaim" disabled>CLAIM</button></div></div><div class="card"><div class="mission"><div class="emoji">💰</div><div style="flex:1"><b>Earn 1,000 coins</b><div class="muted"><span id="coinMission">0</span>/1000 earned · reward 500 coins</div><div class="progress"><div class="bar" id="coinBar"></div></div></div><button class="btn" id="coinClaim" disabled>CLAIM</button></div></div></section>
-<section class="panel" id="daily"><div class="sectionTitle">DAILY REWARD</div><div class="card" style="text-align:center"><div style="font-size:55px">🎁</div><b>Daily Bonus</b><p class="muted">Come back every day for free coins!</p><div class="price" style="font-size:20px">+500 🪙</div><button class="btn" id="dailyClaim" style="margin-top:12px">CLAIM REWARD</button><div class="muted" id="dailyMsg" style="margin-top:10px"></div></div></section>
-<div class="footer"><b>🏎️ CAR CLICKER</b><span>NEON GARAGE • v2</span></div><div class="toast" id="toast"></div></main>
+:root{--bg:#06020d;--p1:#14092a;--p2:#1e1038;--line:#3b1d6b;--p:#a855f7;--m:#d946ef;--t:#f3e8ff;--mu:#9f86c7;--gold:#fbbf24;--ok:#34d399;--rc:#9ca3af;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg)}
+body{height:var(--tg-viewport-stable-height,100%);color:var(--t);font:600 16px/1.3 Rajdhani,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;user-select:none;padding-top:env(safe-area-inset-top,0);background:radial-gradient(120% 50% at 50% 0,#2a0f52,var(--bg) 65%)}
+h2,.o,.btn,.big{font-family:Orbitron,system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--m);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;gap:8px}
+.cn{font:800 21px Orbitron,sans-serif;text-shadow:0 0 14px var(--p);display:flex;gap:6px;align-items:center}
+.pt{font:700 14px Orbitron,sans-serif;color:#f5d0fe}
+.coin{display:inline-block;width:1em;height:1em;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fff3b0,var(--gold) 45%,#b45309);box-shadow:0 0 10px #fbbf2488}
+main{flex:1;overflow-y:auto;padding:4px 14px 14px;-webkit-overflow-scrolling:touch}
+main.in{animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+nav{display:flex;overflow-x:auto;background:#0b0615;border-top:1px solid var(--line);padding:5px 4px calc(5px + env(safe-area-inset-bottom,0));scrollbar-width:none}
+nav button{flex:none;min-width:66px;background:none;color:var(--mu);padding:6px 4px;border-radius:12px;font-size:11px;display:flex;flex-direction:column;align-items:center;transition:.2s}
+nav button b{font-size:18px;line-height:1.1}
+nav .on{color:#fff;background:linear-gradient(180deg,#3b1d6b,#24104a);box-shadow:0 0 14px #a855f755}
+.card{background:linear-gradient(160deg,#ffffff0d,#ffffff03),var(--p2);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;position:relative}
+.row{display:flex;align-items:center;gap:10px}.g{flex:1;min-width:0}
+small{display:block;color:var(--mu);font-weight:500}
+h2{font-size:15px;margin:10px 2px 8px;letter-spacing:1px}
+.btn{background:linear-gradient(180deg,var(--p),#6d28d9);padding:10px 14px;border-radius:12px;font-size:13px;font-weight:700;box-shadow:0 0 14px #a855f766;white-space:nowrap;transition:.15s}
+.btn:active{transform:scale(.94)}
+.btn[disabled]{background:#2a1a47;color:#7a66a0;box-shadow:none;cursor:default}
+.btn.ok{background:linear-gradient(180deg,#34d399,#047857);box-shadow:0 0 14px #34d39955}
+.btn.no{background:#3a2150}
+.stage{text-align:center}.stage svg{width:min(86%,320px);filter:drop-shadow(0 0 16px var(--rc));transition:transform .08s}
+.stage.hit svg{transform:scale(1.05)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.grid div{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:7px 2px;text-align:center;font-size:12px;color:var(--mu)}
+.grid b{display:block;font:800 15px Orbitron,sans-serif;color:var(--t)}.grid .hi{color:var(--m);text-shadow:0 0 10px var(--m)}
+.xp{height:8px;border-radius:9px;background:#0b0615;overflow:hidden;margin:4px 0}
+.xp i,.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--m));box-shadow:0 0 8px var(--p);transition:width .3s}
+.pb{height:7px;border-radius:9px;background:#0b0615;margin-top:6px;overflow:hidden}
+#tap{display:block;margin:12px auto 4px;width:min(54vw,200px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 25%,#e9b6ff,var(--p) 40%,#4c1d95);font:800 28px Orbitron,sans-serif;letter-spacing:2px;box-shadow:0 0 0 6px #a855f722,0 0 40px #a855f7aa,inset 0 -10px 24px #0005;touch-action:manipulation;animation:pl 2.4s infinite}
+#tap:active{transform:scale(.93)}
+@keyframes pl{50%{box-shadow:0 0 0 12px #a855f711,0 0 60px #d946efcc,inset 0 -10px 24px #0005}}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.fl{position:absolute;font:800 19px Orbitron,sans-serif;color:var(--gold);text-shadow:0 0 10px #000,0 0 12px var(--gold);display:flex;gap:4px;align-items:center;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translateY(-110px) scale(1.2);opacity:0}}
+.lu{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 44px Orbitron,sans-serif;color:#fff;text-shadow:0 0 30px var(--m);background:radial-gradient(#a855f755,transparent 70%);animation:lu 1.6s forwards}
+@keyframes lu{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1.1)}80%{opacity:1}100%{opacity:0;transform:scale(1.3)}}
+.car{--rc:#9ca3af;border-color:var(--rc);box-shadow:0 0 12px color-mix(in srgb,var(--rc) 40%,transparent);text-align:center}
+.car svg{width:100%;max-width:220px}.car.lock svg{filter:grayscale(1) brightness(.45)}
+.car.r1{box-shadow:0 0 16px var(--rc),inset 0 0 12px #38bdf822}
+.car.r2{box-shadow:0 0 20px var(--rc),inset 0 0 18px #a855f733;border-width:2px}
+.car.r3{border-width:2px;box-shadow:0 0 24px var(--rc),inset 0 0 22px #fbbf2433;background:linear-gradient(135deg,#fbbf2418,transparent 40%,#fbbf2418),var(--p2)}
+.car.r4{border-width:2px;animation:myth 2s infinite;background:linear-gradient(135deg,#f43f5e22,transparent 45%,#a855f722),var(--p2)}
+@keyframes myth{50%{box-shadow:0 0 36px var(--rc),inset 0 0 26px #f43f5e44}}
+.rb{position:absolute;top:10px;left:10px;font:800 10px Orbitron,sans-serif;padding:3px 8px;border-radius:99px;background:var(--rc);color:#000}
+.eqb{position:absolute;top:10px;right:10px;font:800 10px Orbitron,sans-serif;padding:3px 8px;border-radius:99px;background:linear-gradient(90deg,var(--m),var(--p));box-shadow:0 0 14px var(--m);animation:myth 1.6s infinite}
+.done{opacity:.6}.pop{animation:pp .8s}@keyframes pp{30%{transform:scale(1.07);box-shadow:0 0 30px var(--gold)}}
+.tag{background:#3b1d6b66;border:1px dashed var(--m);border-radius:12px;padding:9px;margin-bottom:10px;font-size:14px;color:#f5d0fe}
+.pk b{font:800 17px Orbitron,sans-serif}.pr{font:800 15px Orbitron,sans-serif;color:var(--gold)}
+.pk .coin{width:38px;height:38px}.top{border-color:var(--gold)}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.days div{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:8px 2px;text-align:center;font-size:12px}
+.days .d{border-color:var(--ok);color:var(--ok)}.days .n{border-color:var(--m);box-shadow:0 0 14px var(--m)}
+#modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:22px;z-index:40}
+#modal.show{display:flex}#mb{max-width:340px;width:100%;text-align:center;border-color:var(--m);box-shadow:0 0 30px #a855f788}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translate(-50%,-100px);background:linear-gradient(90deg,#6d28d9,var(--m));padding:9px 16px;border-radius:14px;font:700 13px Orbitron,sans-serif;z-index:50;transition:transform .35s;max-width:92%;text-align:center;box-shadow:0 0 24px var(--p)}
+#toast.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="cn"><span class="coin"></span><span id="c">0</span></div><div class="pt"><span id="p">0</span> ⭐ &nbsp;LV <span id="l">1</span></div></header>
+<main id="v"></main>
+<nav id="n"></nav>
+<div id="fx"></div><div id="toast"></div>
+<div id="modal"><div class="card" id="mb"></div></div>
 <script>
-const carsData=[{name:"Purple Racer",emoji:"🏎️",cost:0},{name:"Neon GT",emoji:"🚗",cost:1000},{name:"Hyper Beast",emoji:"🏎️",cost:5000},{name:"Cyber Drift",emoji:"🚘",cost:15000},{name:"Violet Phantom",emoji:"🏎️",cost:50000}];
-let s=JSON.parse(localStorage.getItem("cc_save_v2")||"null")||{coins:0,tap:1,auto:0,tapCost:50,autoCost:150,taps:0,totalEarned:0,owned:[0],claimedTap:false,claimedCoin:false,lastDaily:""};
-const save=()=>localStorage.setItem("cc_save_v2",JSON.stringify(s));const fmt=n=>Math.floor(n).toLocaleString();function toast(t){let x=document.getElementById("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),850)}
-function render(){document.getElementById("coins").textContent=fmt(s.coins);document.getElementById("tapPower").textContent=s.tap;document.getElementById("autoRate").textContent=s.auto;document.getElementById("ownedCount").textContent=s.owned.length;document.getElementById("tapCost").textContent=fmt(s.tapCost);document.getElementById("autoCost").textContent=fmt(s.autoCost);document.getElementById("tapUpgrade").disabled=s.coins<s.tapCost;document.getElementById("autoUpgrade").disabled=s.coins<s.autoCost;document.getElementById("tapMission").textContent=s.taps;document.getElementById("coinMission").textContent=fmt(s.totalEarned);document.getElementById("tapBar").style.width=Math.min(100,s.taps)%+"%";document.getElementById("coinBar").style.width=Math.min(100,s.totalEarned/10)+"%";document.getElementById("tapClaim").disabled=s.taps<100||s.claimedTap;document.getElementById("coinClaim").disabled=s.totalEarned<1000||s.claimedCoin;document.getElementById("tapClaim").textContent=s.claimedTap?"DONE":"CLAIM";document.getElementById("coinClaim").textContent=s.claimedCoin?"DONE":"CLAIM";let today=new Date().toDateString();let dc=document.getElementById("dailyClaim");dc.disabled=s.lastDaily===today;document.getElementById("dailyMsg").textContent=s.lastDaily===today?"Today's reward already claimed.":"Ready to claim!";renderCars();save()}
-function earn(n){s.coins+=n;s.totalEarned+=n;render()}
-document.getElementById("tapArea").addEventListener("click",()=>{earn(s.tap);s.taps++;toast("+"+s.tap+" coins!");render()});
-document.getElementById("tapUpgrade").onclick=()=>{if(s.coins>=s.tapCost){s.coins-=s.tapCost;s.tap++;s.tapCost=Math.ceil(s.tapCost*1.65);render();toast("Tap power upgraded!")} };
-document.getElementById("autoUpgrade").onclick=()=>{if(s.coins>=s.autoCost){s.coins-=s.autoCost;s.auto++;s.autoCost=Math.ceil(s.autoCost*1.8);render();toast("Auto collector upgraded!")} };
-function renderCars(){let el=document.getElementById("cars");el.innerHTML=carsData.map((c,i)=>{let own=s.owned.includes(i);return `<div class="card row"><div><div class="carname">${c.emoji} ${c.name}</div><div class="muted">${own?"Owned":"Unlock a new ride"}</div><div class="price">${own?"✓ COLLECTED":fmt(c.cost)+" 🪙"}</div></div><button class="btn" ${own||s.coins<c.cost?"disabled":""} onclick="unlockCar(${i})">${own?"OWNED":"UNLOCK"}</button></div>`}).join("")}
-window.unlockCar=i=>{let c=carsData[i];if(!s.owned.includes(i)&&s.coins>=c.cost){s.coins-=c.cost;s.owned.push(i);toast(c.name+" unlocked!");render()}};
-document.getElementById("tapClaim").onclick=()=>{if(s.taps>=100&&!s.claimedTap){s.claimedTap=true;s.coins+=250;toast("Mission reward +250!");render()}};
-document.getElementById("coinClaim").onclick=()=>{if(s.totalEarned>=1000&&!s.claimedCoin){s.claimedCoin=true;s.coins+=500;toast("Mission reward +500!");render()}};
-document.getElementById("dailyClaim").onclick=()=>{let today=new Date().toDateString();if(s.lastDaily!==today){s.lastDaily=today;s.coins+=500;toast("Daily reward +500!");render()}};
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
-setInterval(()=>{if(s.auto>0){s.coins+=s.auto;s.totalEarned+=s.auto;render()}},1000);render();
-</script></body></html>
+"use strict";
+/* ===== CONFIG: set API to your payment backend (see README notes). Empty = DEMO mode, nothing is ever granted. ===== */
+const CFG={API:"",VERSION:"6.0.0"};
+const KEY="carclicker_v6";
+const R=[["Common","#9ca3af"],["Rare","#38bdf8"],["Epic","#a855f7"],["Legendary","#fbbf24"],["Mythic","#f43f5e"]];
+const CARS=[["Purple Racer",1,0,0,"#a855f7"],["Neon GT",2,0,1e3,"#e879f9"],["Hyper Beast",3,1,5e3,"#818cf8"],["Cyber Drift",4,1,15e3,"#22d3ee"],["Violet Phantom",5,2,5e4,"#c4b5fd"],["Nova X",6,2,15e4,"#f0abfc"],["Golden V12",7,3,5e5,"#fbbf24"],["Shadow RS",8,3,1e6,"#94a3b8"],["Plasma Supercar",9,4,25e5,"#fb7185"],["Quantum GT",10,4,1e7,"#2dd4bf"]];
+const COINS=[[1e4,"0.99"],[5e4,"4.99"],[25e4,"9.99"],[1e6,"19.99"],[5e6,"49.99"],[15e6,"99.99"]];
+const PREM=[[2,"1.99"],[3,"3.99"],[5,"7.99"],[10,"14.99"]];
+const Q=[
+{id:"t1",t:"Tap 100 times",d:"Tap the car 100 times.",v:s=>s.taps,g:100,c:500,p:0},
+{id:"t2",t:"Tap 1,000 times",d:"Tap the car 1,000 times.",v:s=>s.taps,g:1e3,c:3e3,p:2},
+{id:"t3",t:"Tap 10,000 times",d:"Tap the car 10,000 times.",v:s=>s.taps,g:1e4,c:25e3,p:10},
+{id:"e1",t:"Earn 1,000 coins",d:"Earn 1,000 coins in total.",v:s=>s.earned,g:1e3,c:500,p:1},
+{id:"e2",t:"Earn 10,000 coins",d:"Earn 10,000 coins in total.",v:s=>s.earned,g:1e4,c:3e3,p:3},
+{id:"c3",t:"Unlock 3 cars",d:"Own 3 cars.",v:s=>s.owned.length,g:3,c:2e3,p:3},
+{id:"c5",t:"Unlock 5 cars",d:"Own 5 cars.",v:s=>s.owned.length,g:5,c:1e4,p:6},
+{id:"qe",t:"Equip another car",d:"Switch to a different car.",v:s=>s.eqs,g:1,c:300,p:1},
+{id:"qd",t:"Claim daily reward",d:"Claim a reward in the Daily tab.",v:s=>s.daily.count,g:1,c:500,p:2}];
+const A=[
+{id:"a1",t:"First Tap",d:"Tap once.",v:s=>s.taps,g:1,c:100,p:1,i:"👆"},
+{id:"a2",t:"100 Taps",d:"Tap 100 times.",v:s=>s.taps,g:100,c:500,p:2,i:"💯"},
+{id:"a3",t:"1,000 Taps",d:"Tap 1,000 times.",v:s=>s.taps,g:1e3,c:3e3,p:5,i:"⚡"},
+{id:"a4",t:"10,000 Taps",d:"Tap 10,000 times.",v:s=>s.taps,g:1e4,c:3e4,p:15,i:"🔥"},
+{id:"a5",t:"Millionaire",d:"Earn 1,000,000 coins.",v:s=>s.earned,g:1e6,c:5e4,p:20,i:"💰"},
+{id:"a6",t:"Garage Owner",d:"Own 5 cars.",v:s=>s.owned.length,g:5,c:5e3,p:5,i:"🏠"},
+{id:"a7",t:"Legendary Driver",d:"Own a Legendary car.",v:s=>s.owned.filter(i=>CARS[i][2]==3).length,g:1,c:5e4,p:15,i:"👑"},
+{id:"a8",t:"Mythic Collector",d:"Own both Mythic cars.",v:s=>s.owned.filter(i=>CARS[i][2]==4).length,g:2,c:5e5,p:50,i:"💎"},
+{id:"a9",t:"Level 5",d:"Reach level 5.",v:s=>s.lvl,g:5,c:1e3,p:3,i:"⭐"},
+{id:"a10",t:"Level 10",d:"Reach level 10.",v:s=>s.lvl,g:10,c:1e4,p:10,i:"🌟"}];
+const def=()=>({v:6,coins:0,pts:0,earned:0,taps:0,owned:[0],eq:0,eqs:0,up:{power:0,bot:0},xp:0,lvl:1,qd:{},ach:{},daily:{last:0,streak:0,count:0},prem:{own:[],eq:0},set:{snd:true,mus:false},turboEnd:0,applied:{}});
+function load(){let r=null;try{r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("carclicker_v5"))}catch(e){}
+const d=def();if(!r||typeof r!=="object")return d;
+const o=Object.assign(d,r);o.up=Object.assign(d.up,r.up||{});o.set=Object.assign(d.set,r.set||{});o.prem=Object.assign(d.prem,r.prem||{});o.applied=r.applied||{};
+o.daily=typeof r.daily==="number"?{last:r.daily,streak:1,count:1}:Object.assign(d.daily,r.daily||{});
+if(typeof r.xp!=="number")o.xp=r.taps||0;o.owned=(r.owned||[0]).filter(i=>CARS[i]);if(!o.owned.includes(0))o.owned.push(0);if(!CARS[o.eq]||!o.owned.includes(o.eq))o.eq=0;
+if(r.prem&&r.prem.eq&&!o.prem.own.includes(r.prem.eq))o.prem.eq=0;o.v=6;return o}
+let S=load(),dirty=1,tab="home";
+const tg=window.Telegram&&Telegram.WebApp;
+try{if(tg){tg.ready();tg.expand();tg.setHeaderColor("#06020d");tg.setBackgroundColor("#06020d");tg.BackButton.onClick(()=>go("home"))}}catch(e){}
+function persist(){const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}try{tg&&tg.CloudStorage&&tg.CloudStorage.setItem(KEY,j)}catch(e){}dirty=0}
+setInterval(()=>{if(dirty)persist()},1500);addEventListener("pagehide",persist);document.addEventListener("visibilitychange",()=>{if(document.hidden)persist()});
+const $=s=>document.querySelector(s);
+const f=n=>n>=1e6?+(n/1e6).toFixed(2)+"M":n>=1e4?+(n/1e3).toFixed(1)+"K":Math.floor(n).toLocaleString("en");
+const turbo=()=>Date.now()<S.turboEnd;
+const fm=()=>CARS[S.eq][1]*(S.prem.eq||1)*(turbo()?2:1);
+const tapV=()=>(1+S.up.power)*fm(), secV=()=>S.up.bot*fm();
+const xpFor=l=>50*l*(l-1);
+const cost=(b,g,l)=>Math.floor(b*Math.pow(g,l));
+const rw=(c,p)=>(c?"+"+f(c)+" 🪙 ":"")+(p?"+"+p+" ⭐":"");
+/* audio */
+let ac;function beep(fq,d,v,force){if(!force&&!S.set.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=fq;g.gain.value=v||.05;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(1e-4,ac.currentTime+d);o.stop(ac.currentTime+d)}catch(e){}}
+let mi,mn=0;function music(){clearInterval(mi);if(!S.set.mus)return;const n=[110,138,165,138,98,123,147,123];mi=setInterval(()=>beep(n[mn++%8],.4,.025,1),450)}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2400)}
+let mf=[];function modal(t,b,btns){mf=btns;$("#mb").innerHTML="<h2>"+t+"</h2>"+b+"<div class='row' style='justify-content:center;margin-top:12px'>"+btns.map((x,i)=>"<button class='btn "+(x.c||"")+"' data-m='"+i+"'>"+x.t+"</button>").join("")+"</div>";$("#modal").classList.add("show")}
+const shut=()=>$("#modal").classList.remove("show");
+function reward(c,p,x){S.coins+=c;S.pts+=p;S.xp+=x||0}
+function check(){let up;while(S.xp>=xpFor(S.lvl+1)){S.lvl++;reward(100*S.lvl,S.lvl,0);up=S.lvl;const e=document.createElement("div");e.className="lu";e.textContent="LEVEL "+S.lvl;$("#fx").appendChild(e);setTimeout(()=>e.remove(),1700);beep(880,.4,.08);toast("Level "+S.lvl+" reward: "+rw(100*S.lvl,S.lvl))}
+A.forEach(a=>{if(!S.ach[a.id]&&a.v(S)>=a.g){S.ach[a.id]=Date.now();reward(a.c,a.p,100);toast(a.i+" "+a.t+" unlocked! "+rw(a.c,a.p));beep(660,.3,.07);check()}});dirty=1}
+/* car art */
+function svg(i){const c=CARS[i][4],s=70+(i*7%30),e=130+(i*11%25),ry=20+(i*5%12),n=46+(i*3%10),w=i>6?13:11;
+const X=["","<rect x='36' y='77' width='130' height='2' fill='#fff' opacity='.8'/>","<path d='M8 36h24v4H8zM15 40h3v14h-3z' fill='"+c+"'/>","<path d='M20 57L190 57' stroke='#fff' stroke-width='3' opacity='.8'/>","<path d='M"+(e+4)+" "+ry+"L182 14L"+(e+36)+" "+n+"Z' fill='#fff' opacity='.7'/>"][i%5]+(i>4?"<path d='M20 52L180 52' stroke='#fff' stroke-dasharray='6 5' opacity='.5'/>":"")+(i>7?"<circle cx='"+(s+e)/2+"' cy='"+(ry-6)+"' r='5' fill='"+c+"'/>":"");
+return "<svg viewBox='0 0 210 90'><ellipse cx='105' cy='81' rx='88' ry='5' fill='"+c+"' opacity='.35'/><path d='M6 62L16 "+(n+4)+"L58 "+n+"L"+s+" "+ry+"L"+e+" "+ry+"L"+(e+30)+" "+n+"L192 "+(n+8)+"L198 62Z' fill='"+c+"'/><path d='M"+(s+6)+" "+(ry+4)+"L"+(e-4)+" "+(ry+4)+"L"+(e+18)+" "+(n-2)+"L"+(s-12)+" "+(n-2)+"Z' fill='#0b0614' opacity='.85'/>"+X+"<circle cx='194' cy='56' r='3' fill='#fff'/><circle cx='48' cy='66' r='"+w+"' fill='#0b0614' stroke='"+c+"' stroke-width='3'/><circle cx='156' cy='66' r='"+w+"' fill='#0b0614' stroke='"+c+"' stroke-width='3'/></svg>"}
+/* views */
+function mbox(){return "<div class='grid'><div>Base tap<b>"+(1+S.up.power)+"</b></div><div>Car<b>"+CARS[S.eq][1]+"x</b></div><div>Premium<b>"+(S.prem.eq||1)+"x</b></div><div>Boost<b>"+(turbo()?"2x":"1x")+"</b></div><div>Final<b class='hi'>"+fm()+"x</b></div><div>Per tap<b>"+f(tapV())+"</b></div></div>"}
+function hstats(){const l=S.lvl,a=xpFor(l),b=xpFor(l+1);return "<div class='grid'><div>Earned<b>"+f(S.earned)+"</b></div><div>Taps<b>"+f(S.taps)+"</b></div><div>Per sec<b>"+f(secV())+"</b></div><div>Points<b>"+S.pts+" ⭐</b></div><div>Level<b>"+l+"</b></div><div>Per tap<b>"+f(tapV())+"</b></div></div><div class='xp'><i style='width:"+Math.min(100,(S.xp-a)/(b-a)*100)+"%'></i></div><small style='text-align:center'>XP "+f(S.xp-a)+" / "+f(b-a)+"</small>"+mbox()}
+const V={
+home(){const c=CARS[S.eq];return "<div class='stage' id='st' style='--rc:"+R[c[2]][1]+"'>"+svg(S.eq)+"<div class='o' style='font-size:14px'>"+c[0]+" · "+R[c[2]][0]+"</div></div><div id='hs'>"+hstats()+"</div><button id='tap'>TAP</button>"},
+boost(){const pc=cost(50,1.6,S.up.power),bc=cost(200,1.7,S.up.bot),t=turbo();
+return "<h2>MULTIPLIERS</h2>"+mbox()+"<h2>UPGRADES</h2><div class='card row'><div class='g'>Tap Power <span class='o' style='color:var(--m);font-size:12px'>Lv "+S.up.power+"</span><small>Base "+(1+S.up.power)+" → "+(2+S.up.power)+" per tap</small></div><button class='btn' data-a='up' data-i='power' "+(S.coins<pc?"disabled":"")+">🪙 "+f(pc)+"</button></div><div class='card row'><div class='g'>Auto Coin Bot <span class='o' style='color:var(--m);font-size:12px'>Lv "+S.up.bot+"</span><small>"+f(secV())+" → "+f((S.up.bot+1)*fm())+" coins/sec</small></div><button class='btn' data-a='up' data-i='bot' "+(S.coins<bc?"disabled":"")+">🪙 "+f(bc)+"</button></div><h2>TURBO BOOST</h2><div class='card row'><div class='g'>Turbo Boost 2x<small>"+(t?"Active: "+Math.ceil((S.turboEnd-Date.now())/1e3)+"s left":"Doubles earnings for 30 seconds")+"</small></div><button class='btn' data-a='turbo' "+(t||S.pts<20?"disabled":"")+">20 ⭐</button></div><h2>POINTS SHOP</h2><div class='card row'><div class='g'>Coin Crate<small>"+f(300*tapV())+" coins (300 taps worth)</small></div><button class='btn' data-a='crate' "+(S.pts<15?"disabled":"")+">15 ⭐</button></div>"},
+garage(){return "<h2>GARAGE</h2>"+CARS.map((c,i)=>{const o=S.owned.includes(i),e=S.eq===i;return "<div class='card car r"+c[2]+(o?"":" lock")+"' style='--rc:"+R[c[2]][1]+"'><span class='rb'>"+R[c[2]][0].toUpperCase()+"</span>"+(e?"<span class='eqb'>EQUIPPED</span>":"")+"<div style='height:16px'></div>"+svg(i)+"<div class='o' style='font-weight:800'>"+c[0]+"</div><div class='o' style='color:var(--rc);font-size:18px'>"+c[1]+"x</div><div style='margin-top:8px'>"+(o?(e?"<button class='btn' disabled>EQUIPPED</button>":"<button class='btn ok' data-a='eq' data-i='"+i+"'>EQUIP</button>"):"<button class='btn' data-a='buy' data-i='"+i+"' "+(S.coins<c[3]?"disabled":"")+">BUY 🪙 "+f(c[3])+"</button>")+"</div></div>"}).join("")},
+quests(){return "<h2>QUESTS</h2>"+Q.map(q=>{const v=Math.min(q.g,q.v(S)),d=S.qd[q.id];return "<div class='card "+(d?"done":"")+"'><div class='row'><div class='g'>"+q.t+"<small>"+q.d+" Reward: "+rw(q.c,q.p)+"</small></div><button class='btn ok' data-a='q' data-i='"+q.id+"' "+(v>=q.g&&!d?"":"disabled")+">"+(d?"DONE":v>=q.g?"CLAIM":f(v)+"/"+f(q.g))+"</button></div><div class='pb'><i style='width:"+v/q.g*100+"%'></i></div></div>"}).join("")},
+coins(){return "<h2>COIN SHOP</h2>"+tagDemo()+COINS.map((p,i)=>"<div class='card pk row "+(i==3?"top":"")+"'><span class='coin'></span><div class='g'><b>"+p[0].toLocaleString("en")+"</b><small>coins</small></div><div class='pr'>€"+p[1]+"</div><button class='btn' data-a='pc' data-i='"+i+"'>BUY</button></div>").join("")},
+premium(){const e=S.prem.eq;return "<h2>PREMIUM MULTIPLIERS</h2>"+tagDemo()+"<div class='card'>Active premium: <b class='o' style='color:var(--m)'>"+(e?e+"x":"None")+"</b>"+(S.prem.own.length?"<div class='row' style='margin-top:8px;flex-wrap:wrap'><button class='btn "+(e?"no":"")+"' data-a='pe' data-i='0' "+(e?"":"disabled")+">None</button>"+S.prem.own.map(m=>"<button class='btn "+(e==m?"":"no")+"' data-a='pe' data-i='"+m+"' "+(e==m?"disabled":"")+">"+m+"x</button>").join("")+"</div>":"<small>Buy a permanent multiplier below.</small>")+"</div>"+PREM.map((p,i)=>{const o=S.prem.own.includes(p[0]);return "<div class='card pk row top' style='border-color:var(--m);box-shadow:0 0 20px #d946ef44'><div class='big' style='font-size:30px;color:var(--m);text-shadow:0 0 14px var(--m);font-weight:800'>"+p[0]+"x</div><div class='g'>Permanent<small>Stacks with car multiplier</small></div><div class='pr'>€"+p[1]+"</div><button class='btn' data-a='pm' data-i='"+i+"' "+(o?"disabled":"")+">"+(o?"OWNED":"BUY")+"</button></div>"}).join("")},
+ach(){return "<h2>ACHIEVEMENTS</h2>"+A.map(a=>{const v=Math.min(a.g,a.v(S)),u=S.a
