@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Car Clicker V6</title>
+<title>Car Clicker V7</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Rajdhani:wght@500;700&display=swap">
 <style>
@@ -34,16 +34,14 @@ h2{font-size:15px;margin:10px 2px 8px;letter-spacing:1px}
 .btn[disabled]{background:#2a1a47;color:#7a66a0;box-shadow:none;cursor:default}
 .btn.ok{background:linear-gradient(180deg,#34d399,#047857);box-shadow:0 0 14px #34d39955}
 .btn.no{background:#3a2150}
-.stage{text-align:center}.stage svg{width:min(86%,320px);filter:drop-shadow(0 0 16px var(--rc));transition:transform .08s}
-.stage.hit svg{transform:scale(1.05)}
+.stage{text-align:center;cursor:pointer;touch-action:manipulation;padding:6px 0;border-radius:20px;outline-offset:2px}.stage svg{width:min(96%,380px);filter:drop-shadow(0 0 18px var(--rc));transition:transform .09s,filter .09s}
+.stage.hit svg{transform:scale(1.07) translateY(-5px);filter:drop-shadow(0 0 38px var(--rc)) brightness(1.2)}.bump{animation:bp .25s}@keyframes bp{50%{transform:scale(1.15)}}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
 .grid div{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:7px 2px;text-align:center;font-size:12px;color:var(--mu)}
 .grid b{display:block;font:800 15px Orbitron,sans-serif;color:var(--t)}.grid .hi{color:var(--m);text-shadow:0 0 10px var(--m)}
 .xp{height:8px;border-radius:9px;background:#0b0615;overflow:hidden;margin:4px 0}
 .xp i,.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--m));box-shadow:0 0 8px var(--p);transition:width .3s}
 .pb{height:7px;border-radius:9px;background:#0b0615;margin-top:6px;overflow:hidden}
-#tap{display:block;margin:12px auto 4px;width:min(54vw,200px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 25%,#e9b6ff,var(--p) 40%,#4c1d95);font:800 28px Orbitron,sans-serif;letter-spacing:2px;box-shadow:0 0 0 6px #a855f722,0 0 40px #a855f7aa,inset 0 -10px 24px #0005;touch-action:manipulation;animation:pl 2.4s infinite}
-#tap:active{transform:scale(.93)}
 @keyframes pl{50%{box-shadow:0 0 0 12px #a855f711,0 0 60px #d946efcc,inset 0 -10px 24px #0005}}
 #fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
 .fl{position:absolute;font:800 19px Orbitron,sans-serif;color:var(--gold);text-shadow:0 0 10px #000,0 0 12px var(--gold);display:flex;gap:4px;align-items:center;animation:fly .9s ease-out forwards}
@@ -71,6 +69,10 @@ h2{font-size:15px;margin:10px 2px 8px;letter-spacing:1px}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translate(-50%,-100px);background:linear-gradient(90deg,#6d28d9,var(--m));padding:9px 16px;border-radius:14px;font:700 13px Orbitron,sans-serif;z-index:50;transition:transform .35s;max-width:92%;text-align:center;box-shadow:0 0 24px var(--p)}
 #toast.show{transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.wh{position:relative;width:240px;height:240px;margin:6px auto}
+#wl{position:absolute;inset:0;border-radius:50%;border:3px solid var(--m);box-shadow:0 0 30px var(--p);background:conic-gradient(#3b1d6b 0 45deg,#1e1038 45deg 90deg,#3b1d6b 90deg 135deg,#1e1038 135deg 180deg,#3b1d6b 180deg 225deg,#1e1038 225deg 270deg,#3b1d6b 270deg 315deg,#1e1038 315deg 360deg)}
+.sl{position:absolute;left:50%;top:50%;width:64px;margin:-9px 0 0 -32px;text-align:center;font:800 11px Orbitron,sans-serif}
+.pt2{position:absolute;left:50%;top:-10px;margin-left:-10px;border:10px solid transparent;border-top:20px solid var(--gold);z-index:2;filter:drop-shadow(0 0 6px var(--gold))}
 </style>
 </head>
 <body>
@@ -82,49 +84,60 @@ h2{font-size:15px;margin:10px 2px 8px;letter-spacing:1px}
 <script>
 "use strict";
 /* ===== CONFIG: set API to your payment backend (see README notes). Empty = DEMO mode, nothing is ever granted. ===== */
-const CFG={API:"",VERSION:"6.0.0"};
-const KEY="carclicker_v6";
+const CFG={API:"",VERSION:"7.0.0"};
+const KEY="carclicker_v7";
 const R=[["Common","#9ca3af"],["Rare","#38bdf8"],["Epic","#a855f7"],["Legendary","#fbbf24"],["Mythic","#f43f5e"]];
-const CARS=[["Purple Racer",1,0,0,"#a855f7"],["Neon GT",2,0,1e3,"#e879f9"],["Hyper Beast",3,1,5e3,"#818cf8"],["Cyber Drift",4,1,15e3,"#22d3ee"],["Violet Phantom",5,2,5e4,"#c4b5fd"],["Nova X",6,2,15e4,"#f0abfc"],["Golden V12",7,3,5e5,"#fbbf24"],["Shadow RS",8,3,1e6,"#94a3b8"],["Plasma Supercar",9,4,25e5,"#fb7185"],["Quantum GT",10,4,1e7,"#2dd4bf"]];
+const CARS=[["Purple Racer",1,0,0,"#a855f7"],["Neon GT",2,0,1e3,"#e879f9"],["Hyper Beast",3,1,5e3,"#818cf8"],["Cyber Drift",4,1,15e3,"#22d3ee"],["Violet Phantom",5,2,5e4,"#c4b5fd"],["Nova X",6,2,15e4,"#f0abfc"],["Golden V12",7,3,5e5,"#fbbf24"],["Shadow RS",8,3,1e6,"#94a3b8"],["Plasma Supercar",9,4,25e5,"#fb7185"],["Quantum GT",10,4,1e7,"#2dd4bf"],["Inferno GT",12,4,25e6,"#f97316"],["Phantom X",15,3,5e7,"#fde68a"],["Cyber Titan",20,4,1e8,"#38bdf8"],["Dark Matter",25,4,25e7,"#7c3aed"],["Infinity Racer",30,4,1e9,"#f5d0fe"]];
 const COINS=[[1e4,"0.99"],[5e4,"4.99"],[25e4,"9.99"],[1e6,"19.99"],[5e6,"49.99"],[15e6,"99.99"]];
 const PREM=[[2,"1.99"],[3,"3.99"],[5,"7.99"],[10,"14.99"]];
 const Q=[
-{id:"t1",t:"Tap 100 times",d:"Tap the car 100 times.",v:s=>s.taps,g:100,c:500,p:0},
-{id:"t2",t:"Tap 1,000 times",d:"Tap the car 1,000 times.",v:s=>s.taps,g:1e3,c:3e3,p:2},
-{id:"t3",t:"Tap 10,000 times",d:"Tap the car 10,000 times.",v:s=>s.taps,g:1e4,c:25e3,p:10},
+{id:"t1",t:"Click the car 100 times",d:"Click the car 100 times.",v:s=>s.taps,g:100,c:500,p:0},
+{id:"t2",t:"Click the car 1,000 times",d:"Click the car 1,000 times.",v:s=>s.taps,g:1e3,c:3e3,p:2},
+{id:"t3",t:"Click the car 10,000 times",d:"Click the car 10,000 times.",v:s=>s.taps,g:1e4,c:25e3,p:10},
+{id:"t4",t:"Click the car 100,000 times",d:"Click the car 100,000 times.",v:s=>s.taps,g:1e5,c:25e4,p:30},
 {id:"e1",t:"Earn 1,000 coins",d:"Earn 1,000 coins in total.",v:s=>s.earned,g:1e3,c:500,p:1},
-{id:"e2",t:"Earn 10,000 coins",d:"Earn 10,000 coins in total.",v:s=>s.earned,g:1e4,c:3e3,p:3},
+{id:"e3",t:"Earn 100,000 coins",d:"Earn 100,000 coins in total.",v:s=>s.earned,g:1e5,c:5e3,p:5},
 {id:"c3",t:"Unlock 3 cars",d:"Own 3 cars.",v:s=>s.owned.length,g:3,c:2e3,p:3},
 {id:"c5",t:"Unlock 5 cars",d:"Own 5 cars.",v:s=>s.owned.length,g:5,c:1e4,p:6},
+{id:"c10",t:"Unlock 10 cars",d:"Own 10 cars.",v:s=>s.owned.length,g:10,c:5e6,p:25},
 {id:"qe",t:"Equip another car",d:"Switch to a different car.",v:s=>s.eqs,g:1,c:300,p:1},
-{id:"qd",t:"Claim daily reward",d:"Claim a reward in the Daily tab.",v:s=>s.daily.count,g:1,c:500,p:2}];
+{id:"u1",t:"Upgrade Click Power 10 times",d:"Buy 10 Click Power levels.",v:s=>s.up.power,g:10,c:2e3,p:5},
+{id:"u2",t:"Upgrade Auto Bot 5 times",d:"Buy 5 Auto Coin Bot levels.",v:s=>s.up.bot,g:5,c:2e3,p:5}];
+const M=[{id:"m1",t:"Click the car 500 times",v:s=>s.dm.clicks,g:500,c:0,p:3},{id:"m2",t:"Earn 50,000 coins",v:s=>s.dm.earned,g:5e4,c:5e3,p:3},{id:"m3",t:"Upgrade once",v:s=>s.dm.upg,g:1,c:1e3,p:2},{id:"m4",t:"Claim daily reward",v:s=>s.dm.daily,g:1,c:500,p:2}];
 const A=[
-{id:"a1",t:"First Tap",d:"Tap once.",v:s=>s.taps,g:1,c:100,p:1,i:"👆"},
-{id:"a2",t:"100 Taps",d:"Tap 100 times.",v:s=>s.taps,g:100,c:500,p:2,i:"💯"},
-{id:"a3",t:"1,000 Taps",d:"Tap 1,000 times.",v:s=>s.taps,g:1e3,c:3e3,p:5,i:"⚡"},
-{id:"a4",t:"10,000 Taps",d:"Tap 10,000 times.",v:s=>s.taps,g:1e4,c:3e4,p:15,i:"🔥"},
+{id:"a1",t:"First Car Click",d:"Click the car once.",v:s=>s.taps,g:1,c:100,p:1,i:"👆"},
+{id:"a2",t:"100 Clicks",d:"Click the car 100 times.",v:s=>s.taps,g:100,c:500,p:2,i:"💯"},
+{id:"a3",t:"1,000 Clicks",d:"Click the car 1,000 times.",v:s=>s.taps,g:1e3,c:3e3,p:5,i:"⚡"},
+{id:"a4",t:"10,000 Clicks",d:"Click the car 10,000 times.",v:s=>s.taps,g:1e4,c:3e4,p:15,i:"🔥"},
+{id:"a11",t:"100,000 Clicks",d:"Click the car 100,000 times.",v:s=>s.taps,g:1e5,c:3e5,p:40,i:"🚀"},
 {id:"a5",t:"Millionaire",d:"Earn 1,000,000 coins.",v:s=>s.earned,g:1e6,c:5e4,p:20,i:"💰"},
+{id:"a12",t:"Billionaire",d:"Earn 1,000,000,000 coins.",v:s=>s.earned,g:1e9,c:5e7,p:200,i:"🏦"},
 {id:"a6",t:"Garage Owner",d:"Own 5 cars.",v:s=>s.owned.length,g:5,c:5e3,p:5,i:"🏠"},
 {id:"a7",t:"Legendary Driver",d:"Own a Legendary car.",v:s=>s.owned.filter(i=>CARS[i][2]==3).length,g:1,c:5e4,p:15,i:"👑"},
-{id:"a8",t:"Mythic Collector",d:"Own both Mythic cars.",v:s=>s.owned.filter(i=>CARS[i][2]==4).length,g:2,c:5e5,p:50,i:"💎"},
+{id:"a8",t:"Mythic Collector",d:"Own 3 Mythic cars.",v:s=>s.owned.filter(i=>CARS[i][2]==4).length,g:3,c:5e5,p:50,i:"💎"},
 {id:"a9",t:"Level 5",d:"Reach level 5.",v:s=>s.lvl,g:5,c:1e3,p:3,i:"⭐"},
-{id:"a10",t:"Level 10",d:"Reach level 10.",v:s=>s.lvl,g:10,c:1e4,p:10,i:"🌟"}];
-const def=()=>({v:6,coins:0,pts:0,earned:0,taps:0,owned:[0],eq:0,eqs:0,up:{power:0,bot:0},xp:0,lvl:1,qd:{},ach:{},daily:{last:0,streak:0,count:0},prem:{own:[],eq:0},set:{snd:true,mus:false},turboEnd:0,applied:{}});
-function load(){let r=null;try{r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("carclicker_v5"))}catch(e){}
+{id:"a10",t:"Level 10",d:"Reach level 10.",v:s=>s.lvl,g:10,c:1e4,p:10,i:"🌟"},
+{id:"a13",t:"Level 25",d:"Reach level 25.",v:s=>s.lvl,g:25,c:1e5,p:30,i:"🏅"},
+{id:"a14",t:"Level 50",d:"Reach level 50.",v:s=>s.lvl,g:50,c:1e6,p:100,i:"🏆"}];
+const def=()=>({v:7,coins:0,pts:0,earned:0,taps:0,owned:[0],eq:0,eqs:0,up:{power:0,bot:0},xp:0,lvl:1,qd:{},ach:{},daily:{last:0,streak:0,count:0},prem:{own:[],eq:0},set:{snd:true,mus:false},turboEnd:0,superEnd:0,superCd:0,applied:{},dm:{day:"",clicks:0,earned:0,upg:0,daily:0,done:{}},spin:{last:0}});
+function load(){let r=null;try{r=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("carclicker_v6")||localStorage.getItem("carclicker_v5"))}catch(e){}
 const d=def();if(!r||typeof r!=="object")return d;
-const o=Object.assign(d,r);o.up=Object.assign(d.up,r.up||{});o.set=Object.assign(d.set,r.set||{});o.prem=Object.assign(d.prem,r.prem||{});o.applied=r.applied||{};
-o.daily=typeof r.daily==="number"?{last:r.daily,streak:1,count:1}:Object.assign(d.daily,r.daily||{});
+const o=Object.assign(d,r);o.up=Object.assign(def().up,r.up||{});o.set=Object.assign(def().set,r.set||{});o.prem=Object.assign(def().prem,r.prem||{});o.applied=r.applied||{};o.dm=Object.assign(def().dm,r.dm||{});o.spin=Object.assign(def().spin,r.spin||{});
+o.daily=typeof r.daily==="number"?{last:r.daily,streak:1,count:1}:Object.assign(def().daily,r.daily||{});
 if(typeof r.xp!=="number")o.xp=r.taps||0;o.owned=(r.owned||[0]).filter(i=>CARS[i]);if(!o.owned.includes(0))o.owned.push(0);if(!CARS[o.eq]||!o.owned.includes(o.eq))o.eq=0;
-if(r.prem&&r.prem.eq&&!o.prem.own.includes(r.prem.eq))o.prem.eq=0;o.v=6;return o}
+if(o.prem.eq&&!o.prem.own.includes(o.prem.eq))o.prem.eq=0;o.v=7;return o}
 let S=load(),dirty=1,tab="home";
 const tg=window.Telegram&&Telegram.WebApp;
 try{if(tg){tg.ready();tg.expand();tg.setHeaderColor("#06020d");tg.setBackgroundColor("#06020d");tg.BackButton.onClick(()=>go("home"))}}catch(e){}
 function persist(){const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}try{tg&&tg.CloudStorage&&tg.CloudStorage.setItem(KEY,j)}catch(e){}dirty=0}
 setInterval(()=>{if(dirty)persist()},1500);addEventListener("pagehide",persist);document.addEventListener("visibilitychange",()=>{if(document.hidden)persist()});
 const $=s=>document.querySelector(s);
-const f=n=>n>=1e6?+(n/1e6).toFixed(2)+"M":n>=1e4?+(n/1e3).toFixed(1)+"K":Math.floor(n).toLocaleString("en");
-const turbo=()=>Date.now()<S.turboEnd;
-const fm=()=>CARS[S.eq][1]*(S.prem.eq||1)*(turbo()?2:1);
+const f=n=>n>=1e9?+(n/1e9).toFixed(2)+"B":n>=1e6?+(n/1e6).toFixed(2)+"M":n>=1e4?+(n/1e3).toFixed(1)+"K":Math.floor(n).toLocaleString("en");
+const turbo=()=>Date.now()<S.turboEnd,sup=()=>Date.now()<S.superEnd,bm=()=>(turbo()?2:1)*(sup()?5:1);
+const today=()=>new Date().toDateString();
+function dmChk(){if(S.dm.day!==today())S.dm={day:today(),clicks:0,earned:0,upg:0,daily:0,done:{}}}
+const gain=n=>{dmChk();S.coins+=n;S.earned+=n;S.dm.earned+=n};
+const fm=()=>CARS[S.eq][1]*(S.prem.eq||1)*bm();
 const tapV=()=>(1+S.up.power)*fm(), secV=()=>S.up.bot*fm();
 const xpFor=l=>50*l*(l-1);
 const cost=(b,g,l)=>Math.floor(b*Math.pow(g,l));
@@ -136,21 +149,21 @@ function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");cl
 let mf=[];function modal(t,b,btns){mf=btns;$("#mb").innerHTML="<h2>"+t+"</h2>"+b+"<div class='row' style='justify-content:center;margin-top:12px'>"+btns.map((x,i)=>"<button class='btn "+(x.c||"")+"' data-m='"+i+"'>"+x.t+"</button>").join("")+"</div>";$("#modal").classList.add("show")}
 const shut=()=>$("#modal").classList.remove("show");
 function reward(c,p,x){S.coins+=c;S.pts+=p;S.xp+=x||0}
-function check(){let up;while(S.xp>=xpFor(S.lvl+1)){S.lvl++;reward(100*S.lvl,S.lvl,0);up=S.lvl;const e=document.createElement("div");e.className="lu";e.textContent="LEVEL "+S.lvl;$("#fx").appendChild(e);setTimeout(()=>e.remove(),1700);beep(880,.4,.08);toast("Level "+S.lvl+" reward: "+rw(100*S.lvl,S.lvl))}
+function check(){dmChk();let up;while(S.xp>=xpFor(S.lvl+1)){S.lvl++;reward(100*S.lvl,S.lvl,0);up=S.lvl;const e=document.createElement("div");e.className="lu";e.textContent="LEVEL "+S.lvl;$("#fx").appendChild(e);setTimeout(()=>e.remove(),1700);beep(880,.4,.08);toast("Level "+S.lvl+" reward: "+rw(100*S.lvl,S.lvl))}
 A.forEach(a=>{if(!S.ach[a.id]&&a.v(S)>=a.g){S.ach[a.id]=Date.now();reward(a.c,a.p,100);toast(a.i+" "+a.t+" unlocked! "+rw(a.c,a.p));beep(660,.3,.07);check()}});dirty=1}
 /* car art */
 function svg(i){const c=CARS[i][4],s=70+(i*7%30),e=130+(i*11%25),ry=20+(i*5%12),n=46+(i*3%10),w=i>6?13:11;
-const X=["","<rect x='36' y='77' width='130' height='2' fill='#fff' opacity='.8'/>","<path d='M8 36h24v4H8zM15 40h3v14h-3z' fill='"+c+"'/>","<path d='M20 57L190 57' stroke='#fff' stroke-width='3' opacity='.8'/>","<path d='M"+(e+4)+" "+ry+"L182 14L"+(e+36)+" "+n+"Z' fill='#fff' opacity='.7'/>"][i%5]+(i>4?"<path d='M20 52L180 52' stroke='#fff' stroke-dasharray='6 5' opacity='.5'/>":"")+(i>7?"<circle cx='"+(s+e)/2+"' cy='"+(ry-6)+"' r='5' fill='"+c+"'/>":"");
+const X=["","<rect x='36' y='77' width='130' height='2' fill='#fff' opacity='.8'/>","<path d='M8 36h24v4H8zM15 40h3v14h-3z' fill='"+c+"'/>","<path d='M20 57L190 57' stroke='#fff' stroke-width='3' opacity='.8'/>","<path d='M"+(e+4)+" "+ry+"L182 14L"+(e+36)+" "+n+"Z' fill='#fff' opacity='.7'/>"][i%5]+(i>4?"<path d='M20 52L180 52' stroke='#fff' stroke-dasharray='6 5' opacity='.5'/>":"")+(i>9?"<path d='M4 38h32v4H4z' fill='#fff' opacity='.55'/>":"")+(i>7?"<circle cx='"+(s+e)/2+"' cy='"+(ry-6)+"' r='5' fill='"+c+"'/>":"");
 return "<svg viewBox='0 0 210 90'><ellipse cx='105' cy='81' rx='88' ry='5' fill='"+c+"' opacity='.35'/><path d='M6 62L16 "+(n+4)+"L58 "+n+"L"+s+" "+ry+"L"+e+" "+ry+"L"+(e+30)+" "+n+"L192 "+(n+8)+"L198 62Z' fill='"+c+"'/><path d='M"+(s+6)+" "+(ry+4)+"L"+(e-4)+" "+(ry+4)+"L"+(e+18)+" "+(n-2)+"L"+(s-12)+" "+(n-2)+"Z' fill='#0b0614' opacity='.85'/>"+X+"<circle cx='194' cy='56' r='3' fill='#fff'/><circle cx='48' cy='66' r='"+w+"' fill='#0b0614' stroke='"+c+"' stroke-width='3'/><circle cx='156' cy='66' r='"+w+"' fill='#0b0614' stroke='"+c+"' stroke-width='3'/></svg>"}
 /* views */
-function mbox(){return "<div class='grid'><div>Base tap<b>"+(1+S.up.power)+"</b></div><div>Car<b>"+CARS[S.eq][1]+"x</b></div><div>Premium<b>"+(S.prem.eq||1)+"x</b></div><div>Boost<b>"+(turbo()?"2x":"1x")+"</b></div><div>Final<b class='hi'>"+fm()+"x</b></div><div>Per tap<b>"+f(tapV())+"</b></div></div>"}
-function hstats(){const l=S.lvl,a=xpFor(l),b=xpFor(l+1);return "<div class='grid'><div>Earned<b>"+f(S.earned)+"</b></div><div>Taps<b>"+f(S.taps)+"</b></div><div>Per sec<b>"+f(secV())+"</b></div><div>Points<b>"+S.pts+" ⭐</b></div><div>Level<b>"+l+"</b></div><div>Per tap<b>"+f(tapV())+"</b></div></div><div class='xp'><i style='width:"+Math.min(100,(S.xp-a)/(b-a)*100)+"%'></i></div><small style='text-align:center'>XP "+f(S.xp-a)+" / "+f(b-a)+"</small>"+mbox()}
+function mbox(){return "<div class='grid'><div>Base click<b>"+(1+S.up.power)+"</b></div><div>Car<b>"+CARS[S.eq][1]+"x</b></div><div>Premium<b>"+(S.prem.eq||1)+"x</b></div><div>Boost<b>"+bm()+"x</b></div><div>Final<b class='hi'>"+fm()+"x</b></div><div>Per click<b>"+f(tapV())+"</b></div></div>"}
+function hstats(){const l=S.lvl,a=xpFor(l),b=xpFor(l+1);return "<div class='grid'><div>Earned<b>"+f(S.earned)+"</b></div><div>Clicks<b>"+f(S.taps)+"</b></div><div>Per sec<b>"+f(secV())+"</b></div><div>Points<b>"+S.pts+" ⭐</b></div><div>Level<b>"+l+"</b></div><div>Per click<b>"+f(tapV())+"</b></div></div><div class='xp'><i style='width:"+Math.min(100,(S.xp-a)/(b-a)*100)+"%'></i></div><small style='text-align:center'>XP "+f(S.xp-a)+" / "+f(b-a)+"</small>"+mbox()}
+const SP=[{k:"c",m:100,w:25},{k:"p",n:5,w:15},{k:"t",n:30,w:10},{k:"c",m:500,w:5},{k:"p",n:2,w:20},{k:"t",n:60,w:5},{k:"c",m:250,w:12},{k:"p",n:10,w:8}];
+const spl=s=>s.k=="c"?f(s.m*tapV())+"🪙":s.k=="p"?s.n+"⭐":"Turbo "+s.n+"s";
+let rot=0,spinning=0;
+const spinTxt=()=>Date.now()-S.spin.last>=864e5?"Free spin ready!":"Next free spin in "+hm(864e5-(Date.now()-S.spin.last));
+const qi=(q,a,d)=>{const v=Math.min(q.g,q.v(S));return "<div class='card "+(d?"done":"")+"'><div class='row'><div class='g'>"+q.t+"<small>"+(q.d||"Resets daily.")+" Reward: "+rw(q.c,q.p)+"</small></div><button class='btn ok' data-a='"+a+"' data-i='"+q.id+"' "+(v>=q.g&&!d?"":"disabled")+">"+(d?"DONE":v>=q.g?"CLAIM":f(v)+"/"+f(q.g))+"</button></div><div class='pb'><i style='width:"+v/q.g*100+"%'></i></div></div>"};
 const V={
-home(){const c=CARS[S.eq];return "<div class='stage' id='st' style='--rc:"+R[c[2]][1]+"'>"+svg(S.eq)+"<div class='o' style='font-size:14px'>"+c[0]+" · "+R[c[2]][0]+"</div></div><div id='hs'>"+hstats()+"</div><button id='tap'>TAP</button>"},
-boost(){const pc=cost(50,1.6,S.up.power),bc=cost(200,1.7,S.up.bot),t=turbo();
-return "<h2>MULTIPLIERS</h2>"+mbox()+"<h2>UPGRADES</h2><div class='card row'><div class='g'>Tap Power <span class='o' style='color:var(--m);font-size:12px'>Lv "+S.up.power+"</span><small>Base "+(1+S.up.power)+" → "+(2+S.up.power)+" per tap</small></div><button class='btn' data-a='up' data-i='power' "+(S.coins<pc?"disabled":"")+">🪙 "+f(pc)+"</button></div><div class='card row'><div class='g'>Auto Coin Bot <span class='o' style='color:var(--m);font-size:12px'>Lv "+S.up.bot+"</span><small>"+f(secV())+" → "+f((S.up.bot+1)*fm())+" coins/sec</small></div><button class='btn' data-a='up' data-i='bot' "+(S.coins<bc?"disabled":"")+">🪙 "+f(bc)+"</button></div><h2>TURBO BOOST</h2><div class='card row'><div class='g'>Turbo Boost 2x<small>"+(t?"Active: "+Math.ceil((S.turboEnd-Date.now())/1e3)+"s left":"Doubles earnings for 30 seconds")+"</small></div><button class='btn' data-a='turbo' "+(t||S.pts<20?"disabled":"")+">20 ⭐</button></div><h2>POINTS SHOP</h2><div class='card row'><div class='g'>Coin Crate<small>"+f(300*tapV())+" coins (300 taps worth)</small></div><button class='btn' data-a='crate' "+(S.pts<15?"disabled":"")+">15 ⭐</button></div>"},
-garage(){return "<h2>GARAGE</h2>"+CARS.map((c,i)=>{const o=S.owned.includes(i),e=S.eq===i;return "<div class='card car r"+c[2]+(o?"":" lock")+"' style='--rc:"+R[c[2]][1]+"'><span class='rb'>"+R[c[2]][0].toUpperCase()+"</span>"+(e?"<span class='eqb'>EQUIPPED</span>":"")+"<div style='height:16px'></div>"+svg(i)+"<div class='o' style='font-weight:800'>"+c[0]+"</div><div class='o' style='color:var(--rc);font-size:18px'>"+c[1]+"x</div><div style='margin-top:8px'>"+(o?(e?"<button class='btn' disabled>EQUIPPED</button>":"<button class='btn ok' data-a='eq' data-i='"+i+"'>EQUIP</button>"):"<button class='btn' data-a='buy' data-i='"+i+"' "+(S.coins<c[3]?"disabled":"")+">BUY 🪙 "+f(c[3])+"</button>")+"</div></div>"}).join("")},
-quests(){return "<h2>QUESTS</h2>"+Q.map(q=>{const v=Math.min(q.g,q.v(S)),d=S.qd[q.id];return "<div class='card "+(d?"done":"")+"'><div class='row'><div class='g'>"+q.t+"<small>"+q.d+" Reward: "+rw(q.c,q.p)+"</small></div><button class='btn ok' data-a='q' data-i='"+q.id+"' "+(v>=q.g&&!d?"":"disabled")+">"+(d?"DONE":v>=q.g?"CLAIM":f(v)+"/"+f(q.g))+"</button></div><div class='pb'><i style='width:"+v/q.g*100+"%'></i></div></div>"}).join("")},
-coins(){return "<h2>COIN SHOP</h2>"+tagDemo()+COINS.map((p,i)=>"<div class='card pk row "+(i==3?"top":"")+"'><span class='coin'></span><div class='g'><b>"+p[0].toLocaleString("en")+"</b><small>coins</small></div><div class='pr'>€"+p[1]+"</div><button class='btn' data-a='pc' data-i='"+i+"'>BUY</button></div>").join("")},
-premium(){const e=S.prem.eq;return "<h2>PREMIUM MULTIPLIERS</h2>"+tagDemo()+"<div class='card'>Active premium: <b class='o' style='color:var(--m)'>"+(e?e+"x":"None")+"</b>"+(S.prem.own.length?"<div class='row' style='margin-top:8px;flex-wrap:wrap'><button class='btn "+(e?"no":"")+"' data-a='pe' data-i='0' "+(e?"":"disabled")+">None</button>"+S.prem.own.map(m=>"<button class='btn "+(e==m?"":"no")+"' data-a='pe' data-i='"+m+"' "+(e==m?"disabled":"")+">"+m+"x</button>").join("")+"</div>":"<small>Buy a permanent multiplier below.</small>")+"</div>"+PREM.map((p,i)=>{const o=S.prem.own.includes(p[0]);return "<div class='card pk row top' style='border-color:var(--m);box-shadow:0 0 20px #d946ef44'><div class='big' style='font-size:30px;color:var(--m);text-shadow:0 0 14px var(--m);font-weight:800'>"+p[0]+"x</div><div class='g'>Permanent<small>Stacks with car multiplier</small></div><div class='pr'>€"+p[1]+"</div><button class='btn' data-a='pm' data-i='"+i+"' "+(o?"disabled":"")+">"+(o?"OWNED":"BUY")+"</button></div>"}).join("")},
-ach(){return "<h2>ACHIEVEMENTS</h2>"+A.map(a=>{const v=Math.min(a.g,a.v(S)),u=S.a
+home(){const c=CARS[S.eq],av=Date.now()-S.daily.last>=864e5;return (av?"<div class='tag' data-t='daily' style='text-align:center;cursor:pointer'>🎁 Daily reward ready! Tap to claim</div>":"")+"<div class='stage' id='st' role='button' tabindex='0' aria-label='Click the car to earn coins' style='--rc:"+R[c[2]][1]+"'>"+svg(S.eq)+"<div class='o' style='font-size:14px'>"+c[0]+" · "+R[c[2]][0]+" · "+c[1]+"x</div><small>Tap the car to earn coins</small></div><div id='hs'>"+hstats()+"</div>"},
+boost(){const pc=cost(50,1.6,S.up.power),bc=cost(200,1.7,S.up.bot),n=Date.now(),t=turbo(),su=sup(),cd=S.superCd-n;
+return "<h2>MULTIPLIERS</h2>"+mbox()+"<h2>UPGRADES</h2><div class='card row'><div class='g'>Click Power <span class='o' style='color:var(--m);font-size:12px'>Lv "+S.up.power+"</span><small>Base "+(1+S.up.power)+" → "+(2+S.up.power)+" per click</small></div><button class='btn' data-a='up' data-i='power' "+(S.coins<pc?"disabled":"")+">🪙 "+f(pc)+"</button></div><div class='card row'><div class='g'>Auto Coin Bot <span
